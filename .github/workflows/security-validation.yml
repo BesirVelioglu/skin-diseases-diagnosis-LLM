@@ -1,0 +1,25 @@
+name: Security dependency validation
+on:
+  push:
+    branches: ['security/pillow-13']
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify dependencies
+        run: python -m pip check
+      - name: Pillow smoke test
+        run: python -c "from PIL import Image; import PIL; assert int(PIL.__version__.split('.')[0]) >= 13; Image.new('RGB',(8,8)).resize((4,4)); print(PIL.__version__)"
+      - name: Compile Python sources
+        run: python -m compileall -q .
