@@ -4,5 +4,5 @@ torchvision==0.17.0
 Pillow==13.0.0
 requests==2.31.0
 python-dotenv==1.0.0
-numpy==1.24.3
+numpy==1.26.4
 protobuf>=3.20.3,<7
